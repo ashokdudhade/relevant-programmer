@@ -122,6 +122,15 @@ const jsonLd = buildBlogPostingSchema(entry, { fullUrl, heroImageUrl });
           </div>
         </div>
 
+        <aside class="post-single__author-box" aria-label="About the author">
+          <img class="post-single__author-photo" src="/profile-pic.jpg" alt={siteMetadata.author.name} width="64" height="64" loading="lazy" />
+          <div>
+            <p class="post-single__author-name">Written by {siteMetadata.author.name}</p>
+            <p class="post-single__author-bio">{siteMetadata.subtitle}. Engineering leader writing about agentic AI, production systems, and software that scales.</p>
+            <a class="post-single__author-link" href="/about/">More about the author →</a>
+          </div>
+        </aside>
+
         <footer class="post-single__footer">
           <div class="post-single__tags">
             <ul class="post-single__tags-list">
