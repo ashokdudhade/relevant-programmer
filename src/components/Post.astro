@@ -11,9 +11,10 @@ interface Props {
   image?: string | null;
   variant?: 'default' | 'card';
   index?: number;
+  readTime?: number;
 }
 
-const { title, date, category, description, slug, categorySlug, image, variant = 'default', index } = Astro.props;
+const { title, date, category, description, slug, categorySlug, image, variant = 'default', index, readTime } = Astro.props;
 const formattedDate = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: '2-digit', day: '2-digit' })
   .format(date)
   .replace(/\//g, '.');
@@ -45,6 +46,7 @@ const indexLabel = typeof index === 'number' ? String(index + 1).padStart(2, '0'
     <div class="post__meta">
       {indexLabel && <span class="post__index">{indexLabel}</span>}
       <a href={categorySlug} class="post__category">{category}</a>
+      {readTime && <span class="post__readtime">{readTime} min read</span>}
       <time class="post__date" datetime={dateTime}>{formattedDate}</time>
     </div>
     <h2 class="post__title">

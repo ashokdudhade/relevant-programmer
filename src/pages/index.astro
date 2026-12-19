@@ -136,6 +136,7 @@ const lastUpdated = posts[0]
               slug={postPath(entry.data.path)}
               categorySlug={categorySlug(entry.data.category)}
               image={extractFirstImage(entry.body)}
+              readTime={estimateReadTime(entry.body)}
             />
           ))}
         </div>
