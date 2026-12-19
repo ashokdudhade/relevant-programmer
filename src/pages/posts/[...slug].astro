@@ -1,9 +1,10 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Share from '../../components/Share.astro';
+import Post from '../../components/Post.astro';
 import { getCollection, render } from 'astro:content';
 import { siteMetadata } from '../../data/site';
-import { extractFirstImage, postPath } from '../../utils/blog';
+import { categorySlug, estimateReadTime, extractFirstImage, postPath } from '../../utils/blog';
 import { absoluteUrl, absoluteImageUrl } from '../../utils/seo';
 import { buildBlogPostingSchema } from '../../utils/schema';
 
@@ -17,10 +18,17 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const post = entry.data;
+const readTime = estimateReadTime(entry.body);
+const authorInitials = siteMetadata.author.name
+  .split(' ')
+  .map((n) => n[0])
+  .slice(0, 2)
+  .join('');
 const tagSlugs = post.tags.map((t) => `/tags/${t.toLowerCase().replace(/\s+/g, '-')}/`);
-const categorySlug = `/categories/${post.category.toLowerCase().replace(/\s+/g, '-')}/`;
+const categoryHref = `/categories/${post.category.toLowerCase().replace(/\s+/g, '-')}/`;
 const description = post.description;
 const pagePath = postPath(post.path);
 const canonical = pagePath;
@@ -34,6 +42,17 @@ const formattedDate = new Intl.DateTimeFormat('en-US', {
   year: 'numeric',
 }).format(post.date);
 
+const allPosts = (await getCollection('blog', (p) => !p.data.draft && p.id !== entry.id))
+  .map((p) => ({
+    entry: p,
+    score:
+      (p.data.category === post.category ? 2 : 0) +
+      p.data.tags.filter((t) => post.tags.includes(t)).length,
+  }))
+  .sort((a, b) => b.score - a.score || b.entry.data.date.valueOf() - a.entry.data.date.valueOf())
+  .slice(0, 3)
+  .map(({ entry: p }) => p);
+
 const jsonLd = buildBlogPostingSchema(entry, { fullUrl, heroImageUrl });
 ---
 
@@ -46,21 +65,43 @@ const jsonLd = buildBlogPostingSchema(entry, { fullUrl, heroImageUrl });
   publishedTime={post.date}
   jsonLd={jsonLd}
 >
+  <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
   <main id="main-content" class="content">
     <div class="content__inner">
-      <a class="post-single__home-button" href="/">← All Articles</a>
+      <a class="post-single__home-button" href="/">← All articles</a>
       <article class="post-single" itemscope itemtype="https://schema.org/BlogPosting">
         <header class="post-single__header">
-          <a href={categorySlug} class="post-single__category">{post.category}</a>
+          <a href={categoryHref} class="post-single__category">{post.category}</a>
           <h1 class="post-single__title" itemprop="headline">{post.title}</h1>
           <p class="post-single__lede" itemprop="description">{post.description}</p>
-          <p class="post-single__date">
-            Published <time datetime={dateTime} itemprop="datePublished">{formattedDate}</time>
-          </p>
+          <div class="post-single__byline">
+            <span class="post-single__avatar" aria-hidden="true">{authorInitials}</span>
+            <span class="post-single__author">{siteMetadata.author.name}</span>
+            <span class="post-single__sep" aria-hidden="true">·</span>
+            <time class="post-single__date" datetime={dateTime} itemprop="datePublished">{formattedDate}</time>
+            <span class="post-single__sep" aria-hidden="true">·</span>
+            <span class="post-single__readtime">{readTime} min read</span>
+          </div>
         </header>
-        <div class="post-single__body" itemprop="articleBody">
-          <Content />
+
+        <div class:list={['post-single__layout', toc.length > 1 && 'post-single__layout--with-toc']}>
+          {toc.length > 1 && (
+            <aside class="post-single__toc" aria-label="On this page">
+              <p class="post-single__toc-title">On this page</p>
+              <ul class="post-single__toc-list">
+                {toc.map((h) => (
+                  <li class:list={['post-single__toc-item', h.depth === 3 && 'post-single__toc-item--sub']}>
+                    <a href={`#${h.slug}`}>{h.text}</a>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          )}
+          <div class="post-single__body" itemprop="articleBody">
+            <Content />
+          </div>
         </div>
+
         <footer class="post-single__footer">
           <div class="post-single__tags">
             <ul class="post-single__tags-list">
@@ -82,6 +123,45 @@ const jsonLd = buildBlogPostingSchema(entry, { fullUrl, heroImageUrl });
           </div>
         </footer>
       </article>
+
+      {allPosts.length > 0 && (
+        <section class="post-single__related" aria-labelledby="related-heading">
+          <h2 id="related-heading" class="post-single__related-title">Keep reading</h2>
+          <div class="post-list post-list--grid">
+            {allPosts.map((p) => (
+              <Post
+                variant="card"
+                title={p.data.title}
+                date={p.data.date}
+                category={p.data.category}
+                description={p.data.description}
+                slug={postPath(p.data.path)}
+                categorySlug={categorySlug(p.data.category)}
+                image={extractFirstImage(p.body)}
+                readTime={estimateReadTime(p.body)}
+              />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   </main>
+  <script is:inline>
+    (function () {
+      var bar = document.getElementById('reading-progress-bar');
+      if (!bar) return;
+      var ticking = false;
+      function update() {
+        var el = document.documentElement;
+        var max = el.scrollHeight - el.clientHeight;
+        var p = max > 0 ? Math.min(1, el.scrollTop / max) : 0;
+        bar.style.transform = 'scaleX(' + p + ')';
+        ticking = false;
+      }
+      window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }, { passive: true });
+      update();
+    })();
+  </script>
 </Layout>

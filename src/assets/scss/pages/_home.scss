@@ -55,26 +55,26 @@
   }
 
   &__title {
-    font-family: $typographic-font-family;
-    font-size: 1.75rem;
+    font-family: $font-display;
+    font-size: 2rem;
     font-weight: 600;
-    letter-spacing: -0.035em;
-    line-height: 1.15;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
     margin: 0 0 1rem;
     color: var(--color-ink);
+    text-wrap: balance;
 
     em {
-      font-style: normal;
+      font-style: italic;
       color: var(--color-accent);
     }
 
     @include breakpoint-sm {
-      font-size: 2.25rem;
-      letter-spacing: -0.04em;
+      font-size: 2.6rem;
     }
 
     @include breakpoint-md {
-      font-size: 2.5rem;
+      font-size: 3rem;
     }
   }
 
@@ -93,7 +93,7 @@
   &__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0;
+    gap: 0.6rem;
     margin-bottom: 0;
   }
 
@@ -101,6 +101,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
+    border-radius: $radius-full;
     padding: 0.7rem 1.1rem;
     font-family: $typographic-font-family;
     font-size: 13px;
@@ -108,10 +109,6 @@
     text-decoration: none;
     border: 1px solid var(--color-border-strong);
     transition: background 0.12s ease, color 0.12s ease;
-
-    & + & {
-      border-left: none;
-    }
 
     &--primary {
       color: var(--color-accent-ink);
@@ -333,9 +330,17 @@
 .featured-post {
   display: flex;
   flex-direction: column;
-  background: var(--color-bg);
-  border: 1px solid var(--color-border-strong);
-  transition: background 0.12s ease;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: $radius-xl;
+  overflow: hidden;
+  box-shadow: $shadow-md;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    box-shadow: $shadow-hover;
+    border-color: var(--color-border-strong);
+  }
 
   &__head {
     display: flex;
@@ -384,8 +389,7 @@
 
     img {
       width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 9;
+      height: 100%;
       object-fit: cover;
       margin: 0;
       transition: transform 0.4s ease;
@@ -436,15 +440,16 @@
   }
 
   &__title {
-    font-family: $typographic-font-family;
-    font-size: 1.25rem;
+    font-family: $font-display;
+    font-size: 1.4rem;
     font-weight: 600;
-    letter-spacing: -0.025em;
-    line-height: 1.25;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
     margin: 0 0 0.625rem;
+    text-wrap: balance;
 
     @include breakpoint-sm {
-      font-size: 1.5rem;
+      font-size: 1.65rem;
     }
 
     a {
