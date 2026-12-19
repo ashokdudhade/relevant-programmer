@@ -1,12 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import { siteMetadata } from '../data/site';
 import { buildAboutSchema } from '../utils/schema';
 
 const pages = await getCollection('pages');
 const about = pages.find((p) => p.data.path === '/about' || p.id.endsWith('about'));
-const rendered = about ? await about.render() : null;
+const rendered = about ? await render(about) : null;
 const Content = rendered?.Content;
 const pageTitle = about?.data.title ?? 'About';
 const description = `${siteMetadata.author.name} — ${siteMetadata.subtitle}. Engineering leader writing about agentic AI, production systems, and software that scales.`;
