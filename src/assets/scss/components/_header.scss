@@ -1,6 +1,144 @@
 @use "../variables" as *;
 @use "../mixins" as *;
 
+.site-search__open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: $radius-full;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: color 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+
+  &:hover,
+  &:focus {
+    color: var(--color-ink);
+    border-color: var(--color-border-strong);
+    background: var(--color-surface-alt);
+  }
+}
+
+.site-search {
+  border: 1px solid var(--color-border);
+  border-radius: $radius-xl;
+  background: var(--color-surface-raised);
+  color: var(--color-ink);
+  padding: 0;
+  width: min(560px, calc(100vw - 2rem));
+  box-shadow: $shadow-lg;
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+  }
+
+  &__box {
+    padding: 1.25rem;
+  }
+
+  &__label {
+    display: block;
+    font-family: $font-display;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+
+  &__input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: $radius-full;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 15px;
+
+    &:focus {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+  }
+
+  &__hint {
+    font-family: $typographic-font-mono;
+    font-size: 11px;
+    color: var(--color-muted);
+    margin: 0.65rem 0 0.9rem;
+  }
+
+  &__results {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    max-height: 320px;
+    overflow: auto;
+  }
+
+  &__result {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--color-border);
+    border-radius: $radius-md;
+    color: var(--color-ink);
+    text-decoration: none;
+
+    &:hover,
+    &:focus {
+      background: var(--color-accent-soft);
+      border-color: var(--color-accent);
+    }
+  }
+
+  &__meta {
+    font-family: $typographic-font-mono;
+    font-size: 10.5px;
+    text-transform: lowercase;
+    color: var(--color-accent);
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  &__empty {
+    font-size: 13.5px;
+    color: var(--color-muted);
+    padding: 0.5rem 0;
+  }
+
+  &__close {
+    margin-top: 1rem;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: $radius-full;
+    background: transparent;
+    color: var(--color-muted);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+
+    &:hover,
+    &:focus {
+      color: var(--color-ink);
+      border-color: var(--color-border-strong);
+    }
+  }
+}
+
 .site-header {
   position: sticky;
   top: 0;
