@@ -122,13 +122,24 @@ const lastUpdated = posts[0]
           <h2 id="home-posts-heading" class="home__section-title">
             <span class="home__section-marker" aria-hidden="true">/</span> articles
           </h2>
-          <span class="home__section-meta" id="home-post-count">{postCount} total</span>
+          <span class="home__section-meta" id="home-post-count" aria-live="polite">{postCount} total</span>
         </header>
-        <div class="home__filters" role="group" aria-label="Filter articles by topic">
-          <button type="button" class="home__filter is-active" data-filter="all" aria-pressed="true">All</button>
-          {categories.map(({ name, slug }) => (
-            <button type="button" class="home__filter" data-filter={slug} aria-pressed="false">{name.toLowerCase()}</button>
-          ))}
+        <div class="home__toolbar">
+          <div class="home__filters" role="group" aria-label="Filter articles by topic">
+            <button type="button" class="home__filter is-active" data-filter="all" aria-pressed="true">All</button>
+            {categories.map(({ name, slug }) => (
+              <button type="button" class="home__filter" data-filter={slug} aria-pressed="false">{name.toLowerCase()}</button>
+            ))}
+          </div>
+          <label class="home__sort">
+            <span class="home__sort-label">Sort</span>
+            <select id="home-sort" class="home__sort-select" aria-label="Sort articles">
+              <option value="newest" selected>Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="shortest">Quickest read</option>
+              <option value="longest">Longest read</option>
+            </select>
+          </label>
         </div>
         <div class="post-list post-list--grid" id="home-post-grid">
           {rest.map((entry, idx) => (
@@ -173,6 +184,28 @@ const lastUpdated = posts[0]
           if (count) count.textContent = filter === 'all' ? (total + 1) + ' total' : visible + ' shown';
         });
       });
+      var grid = document.getElementById('home-post-grid');
+      var sort = document.getElementById('home-sort');
+      if (grid && sort) {
+        sort.addEventListener('change', function () {
+          var mode = sort.value;
+          var sorted = cards.slice().sort(function (a, b) {
+            var da = Number(a.getAttribute('data-date')) || 0;
+            var db = Number(b.getAttribute('data-date')) || 0;
+            var ra = Number(a.getAttribute('data-readtime')) || 0;
+            var rb = Number(b.getAttribute('data-readtime')) || 0;
+            if (mode === 'oldest') return da - db;
+            if (mode === 'shortest') return ra - rb || db - da;
+            if (mode === 'longest') return rb - ra || db - da;
+            return db - da;
+          });
+          sorted.forEach(function (card, i) {
+            grid.appendChild(card);
+            var idx = card.querySelector('.post__index');
+            if (idx) idx.textContent = ('0' + (i + 2)).slice(-2);
+          });
+        });
+      }
     })();
   </script>
 </Layout>
