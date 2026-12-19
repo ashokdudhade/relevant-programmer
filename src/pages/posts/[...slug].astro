@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Share from '../../components/Share.astro';
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import { siteMetadata } from '../../data/site';
 import { extractFirstImage, postPath } from '../../utils/blog';
 import { absoluteUrl, absoluteImageUrl } from '../../utils/seo';
@@ -17,7 +17,7 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { Content } = await entry.render();
+const { Content } = await render(entry);
 const post = entry.data;
 const tagSlugs = post.tags.map((t) => `/tags/${t.toLowerCase().replace(/\s+/g, '-')}/`);
 const categorySlug = `/categories/${post.category.toLowerCase().replace(/\s+/g, '-')}/`;
