@@ -15,7 +15,7 @@ description: "The recent launch of Jev made me reconsider a habit that has becom
 
 The recent launch of Jev made me reconsider a habit that has become common in AI: using a large language model simply because it can do the job.
 
-![Future of AI Is Narrower Decisions](/images/blog/future-of-ai-is-narrower-decisions/cover.png)
+![Future of AI Is Narrower Decisions](/images/blog/future-of-ai-is-narrower-decisions/cover.jpg)
 
 I do this myself. Many of the systems I work with use large language models for tasks that require real reasoning, but they also use them for much simpler decisions. Classification is a good example. Give a model some context, define a few categories and ask it to choose one. Today's models are very good at it. But that does not mean a large, general-purpose model is always the right tool for the job.
 

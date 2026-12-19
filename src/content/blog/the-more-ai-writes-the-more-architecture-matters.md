@@ -15,7 +15,7 @@ description: "As AI makes code abundant, the real competitive advantage will com
 
 Software engineering is undergoing its biggest transformation in decades. For most of our careers, building software meant writing code. Today code is quickly becoming one of the least scarce parts of software development.
 
-![The More AI Writes, the More Architecture Matters](/images/blog/the-more-ai-writes-the-more-architecture-matters/cover.png)
+![The More AI Writes, the More Architecture Matters](/images/blog/the-more-ai-writes-the-more-architecture-matters/cover.jpg)
 
 AI can produce high-quality implementations. Engineers increasingly spend their time defining intent, refining specifications, reviewing results and working with AI agents instead of writing every line themselves. The productivity gains are real and they will continue to grow.
 
