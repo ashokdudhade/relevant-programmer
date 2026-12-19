@@ -92,6 +92,18 @@ const jsonLd = buildBlogPostingSchema(entry, { fullUrl, heroImageUrl });
           </div>
         </header>
 
+        {toc.length > 1 && (
+          <details class="post-single__toc-mobile">
+            <summary>On this page ({toc.length})</summary>
+            <ul class="post-single__toc-list">
+              {toc.map((h) => (
+                <li class:list={['post-single__toc-item', h.depth === 3 && 'post-single__toc-item--sub']}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
         <div class:list={['post-single__layout', toc.length > 1 && 'post-single__layout--with-toc']}>
           {toc.length > 1 && (
             <aside class="post-single__toc" aria-label="On this page">
