@@ -1,0 +1,103 @@
+---
+---
+
+<button type="button" id="search-open" class="site-search__open" aria-label="Search articles">
+  <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+    <circle cx="7" cy="7" r="4.5" />
+    <path d="M10.5 10.5 L14 14" />
+  </svg>
+</button>
+
+<dialog id="search-dialog" class="site-search" aria-label="Search articles">
+  <div class="site-search__box">
+    <label class="site-search__label" for="search-input">Search articles</label>
+    <input id="search-input" class="site-search__input" type="search" placeholder="Try “agent”, “rust”, “cache”…" autocomplete="off" />
+    <p class="site-search__hint">Press / or Ctrl+K to open · Enter opens the first result · Esc closes</p>
+    <ul id="search-results" class="site-search__results"></ul>
+    <button type="button" id="search-close" class="site-search__close">Close</button>
+  </div>
+</dialog>
+
+<script is:inline>
+  (function () {
+    var openBtn = document.getElementById('search-open');
+    var dialog = document.getElementById('search-dialog');
+    var input = document.getElementById('search-input');
+    var list = document.getElementById('search-results');
+    var closeBtn = document.getElementById('search-close');
+    if (!openBtn || !dialog || !input || !list) return;
+    var posts = null;
+
+    function render(items) {
+      list.innerHTML = '';
+      items.slice(0, 8).forEach(function (post) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = post.path;
+        a.className = 'site-search__result';
+        var meta = document.createElement('span');
+        meta.className = 'site-search__meta';
+        meta.textContent = post.category + ' · ' + post.date;
+        var title = document.createElement('span');
+        title.className = 'site-search__title';
+        title.textContent = post.title;
+        a.appendChild(meta);
+        a.appendChild(title);
+        li.appendChild(a);
+        list.appendChild(li);
+      });
+      if (!items.length) {
+        var empty = document.createElement('li');
+        empty.className = 'site-search__empty';
+        empty.textContent = 'No articles match your search.';
+        list.appendChild(empty);
+      }
+    }
+
+    function openSearch() {
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else dialog.setAttribute('open', '');
+      input.value = '';
+      if (posts) render(posts);
+      else list.innerHTML = '<li class="site-search__empty">Loading…</li>';
+      if (!posts) {
+        fetch('/search.json')
+          .then(function (r) { return r.json(); })
+          .then(function (data) { posts = data; render(posts); })
+          .catch(function () { list.innerHTML = '<li class="site-search__empty">Search is unavailable right now.</li>'; });
+      }
+      setTimeout(function () { input.focus(); }, 30);
+    }
+
+    openBtn.addEventListener('click', openSearch);
+    if (closeBtn) closeBtn.addEventListener('click', function () { dialog.close(); });
+    dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+    input.addEventListener('input', function () {
+      if (!posts) return;
+      var q = input.value.trim().toLowerCase();
+      if (!q) { render(posts); return; }
+      render(posts.filter(function (p) {
+        return (p.title + ' ' + p.category + ' ' + p.tags.join(' ') + ' ' + p.description).toLowerCase().indexOf(q) !== -1;
+      }));
+    });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        var first = list.querySelector('a');
+        if (first) window.location.href = first.href;
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (dialog.open) dialog.close();
+        else openSearch();
+        return;
+      }
+      var tag = (e.target && e.target.tagName) || '';
+      if (e.key === '/' && !dialog.open && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+        e.preventDefault();
+        openSearch();
+      }
+    });
+  })();
+</script>

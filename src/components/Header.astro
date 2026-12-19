@@ -1,5 +1,6 @@
 ---
 import { siteMetadata } from '../data/site';
+import Search from './Search.astro';
 
 const { title: blogName, menu } = siteMetadata;
 ---
@@ -42,6 +43,7 @@ const { title: blogName, menu } = siteMetadata;
       </ul>
     </nav>
 
+    <Search />
     <button
       type="button"
       class="site-header__theme-toggle"
