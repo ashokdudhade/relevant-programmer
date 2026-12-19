@@ -1,53 +1,62 @@
 ---
 import { siteMetadata } from '../data/site';
 import Links from './Links.astro';
+import { getCollection } from 'astro:content';
+import { categorySlug } from '../utils/blog';
 
 const { copyright, menu } = siteMetadata;
 const year = new Date().getFullYear();
+const posts = (await getCollection('blog')).filter((p) => !p.data.draft);
+const counts = new Map<string, number>();
+posts.forEach((p) => counts.set(p.data.category, (counts.get(p.data.category) ?? 0) + 1));
+const topTopics = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 5);
 ---
 
 <footer class="site-footer">
   <div class="site-footer__inner">
     <div class="site-footer__brand">
       <a href="/" class="site-footer__brand-link">
-        <span class="site-footer__mark" aria-hidden="true">[rp]</span>
+        <span class="site-footer__mark" aria-hidden="true">rp</span>
         <span class="site-footer__name">{siteMetadata.title}</span>
       </a>
-      <p class="site-footer__tagline">Notes on AI, systems, and shipping software that holds up in production.</p>
+      <p class="site-footer__tagline">Long-form notes on AI, systems, and shipping software that holds up in production — by {siteMetadata.author.name}, {siteMetadata.subtitle.toLowerCase()}.</p>
       <Links />
+      <a class="site-footer__subscribe" href="https://ashokdudhade.substack.com/subscribe" target="_blank" rel="noopener noreferrer">Get new articles by email →</a>
     </div>
+
     <nav class="site-footer__nav" aria-label="Site">
       <p class="site-footer__heading">Explore</p>
       <ul class="site-footer__nav-list">
-        {menu.map((item) => {
-          const isActive = item.path === '/'
-            ? (Astro.url.pathname === '/' || Astro.url.pathname.startsWith('/posts/'))
-            : Astro.url.pathname === item.path;
-          return (
-            <li class="site-footer__nav-item">
-              <a
-                href={item.path}
-                class:list={['site-footer__nav-link', isActive && 'site-footer__nav-link--active']}
-              >
-                {item.label}
-              </a>
-            </li>
-          );
-        })}
-        <li class="site-footer__nav-item">
-          <a href="/categories/" class:list={['site-footer__nav-link', Astro.url.pathname.startsWith('/categories') && 'site-footer__nav-link--active']}>Topics</a>
-        </li>
-        <li class="site-footer__nav-item">
-          <a href="/tags/" class:list={['site-footer__nav-link', Astro.url.pathname.startsWith('/tags') && 'site-footer__nav-link--active']}>Tags</a>
-        </li>
-        <li class="site-footer__nav-item">
-          <a href="/rss.xml" class="site-footer__nav-link">RSS</a>
-        </li>
+        {menu.map((item) => (
+          <li class="site-footer__nav-item"><a href={item.path} class="site-footer__nav-link">{item.label}</a></li>
+        ))}
+        <li class="site-footer__nav-item"><a href="/categories/" class="site-footer__nav-link">Topics</a></li>
+        <li class="site-footer__nav-item"><a href="/tags/" class="site-footer__nav-link">Tags</a></li>
+        <li class="site-footer__nav-item"><a href="/rss.xml" class="site-footer__nav-link">RSS feed</a></li>
       </ul>
     </nav>
+
+    <nav class="site-footer__nav" aria-label="Popular topics">
+      <p class="site-footer__heading">Popular topics</p>
+      <ul class="site-footer__nav-list">
+        {topTopics.map(([name]) => (
+          <li class="site-footer__nav-item"><a href={categorySlug(name)} class="site-footer__nav-link">{name}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="site-footer__ai">
+      <p class="site-footer__heading">AI-ready</p>
+      <p class="site-footer__ai-text">This site is built for humans and machines. Clean semantics, structured data, and a machine-readable index on every page.</p>
+      <ul class="site-footer__ai-list">
+        <li><a href="/llms.txt">llms.txt</a><span>Site guide for LLMs</span></li>
+        <li><a href="/rss.xml">RSS</a><span>Syndication feed</span></li>
+        <li><a href="/sitemap-index.xml">Sitemap</a><span>All pages, dated</span></li>
+      </ul>
+    </div>
   </div>
   <div class="site-footer__bottom">
-    <p class="site-footer__copyright">{year} {siteMetadata.author.name}. {copyright}</p>
-    <p class="site-footer__built">Built with Astro · <a href="/llms.txt">llms.txt</a></p>
+    <p class="site-footer__copyright">© {year} {siteMetadata.author.name}. {copyright}</p>
+    <p class="site-footer__built">Built with Astro · <a href="/llms.txt">llms.txt</a> · <a href="/rss.xml">RSS</a></p>
   </div>
 </footer>

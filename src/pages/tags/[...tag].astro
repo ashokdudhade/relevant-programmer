@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Post from '../../components/Post.astro';
 import { getCollection } from 'astro:content';
 import { siteMetadata } from '../../data/site';
-import { categorySlug, postPath, extractFirstImage } from '../../utils/blog';
+import { categorySlug, postPath, extractFirstImage, estimateReadTime } from '../../utils/blog';
 import { formatTaxonomyName, taxonomyDescription } from '../../utils/seo';
 
 export async function getStaticPaths() {
@@ -43,7 +43,11 @@ const thinTagPage = posts.length < 2;
 >
   <main id="main-content" class="content">
     <div class="content__inner">
-      <h1 class="page__title">Posts tagged &ldquo;{tagLabel}&rdquo;</h1>
+      <header class="page__header">
+        <p class="page__eyebrow">Tag · {posts.length} {posts.length === 1 ? 'article' : 'articles'}</p>
+        <h1 class="page__title page__title--large">#{tagLabel}</h1>
+        <p class="page__lede">{description} <a href="/tags/">Browse all tags →</a></p>
+      </header>
       <div class="post-list post-list--grid">
         {posts.map((entry) => (
           <Post
@@ -55,6 +59,7 @@ const thinTagPage = posts.length < 2;
             slug={postPath(entry.data.path)}
             categorySlug={categorySlug(entry.data.category)}
             image={extractFirstImage(entry.body)}
+            readTime={estimateReadTime(entry.body)}
           />
         ))}
       </div>

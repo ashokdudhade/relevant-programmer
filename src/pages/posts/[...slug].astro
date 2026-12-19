@@ -22,11 +22,6 @@ const { Content, headings } = await render(entry);
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const post = entry.data;
 const readTime = estimateReadTime(entry.body);
-const authorInitials = siteMetadata.author.name
-  .split(' ')
-  .map((n) => n[0])
-  .slice(0, 2)
-  .join('');
 const tagSlugs = post.tags.map((t) => `/tags/${t.toLowerCase().replace(/\s+/g, '-')}/`);
 const categoryHref = `/categories/${post.category.toLowerCase().replace(/\s+/g, '-')}/`;
 const description = post.description;
@@ -76,21 +71,38 @@ const jsonLd = buildBlogPostingSchema(entry, { fullUrl, heroImageUrl });
   <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" hidden>↑ Top</button>
   <main id="main-content" class="content">
     <div class="content__inner">
-      <a class="post-single__home-button" href="/">← All articles</a>
+      <nav class="post-single__breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span>
+        <a href={categoryHref}>{post.category}</a><span aria-hidden="true">/</span>
+        <span aria-current="page">Article</span>
+      </nav>
       <article class="post-single" itemscope itemtype="https://schema.org/BlogPosting">
         <header class="post-single__header">
           <a href={categoryHref} class="post-single__category">{post.category}</a>
           <h1 class="post-single__title" itemprop="headline">{post.title}</h1>
           <p class="post-single__lede" itemprop="description">{post.description}</p>
           <div class="post-single__byline">
-            <span class="post-single__avatar" aria-hidden="true">{authorInitials}</span>
+            <img class="post-single__avatar-img" src="/profile-pic.jpg" alt="" width="36" height="36" loading="lazy" />
             <span class="post-single__author">{siteMetadata.author.name}</span>
             <span class="post-single__sep" aria-hidden="true">·</span>
             <time class="post-single__date" datetime={dateTime} itemprop="datePublished">{formattedDate}</time>
             <span class="post-single__sep" aria-hidden="true">·</span>
             <span class="post-single__readtime">{readTime} min read</span>
+            <span class="post-single__ai-badge" title="Structured data and llms.txt available for AI tools">AI-citable</span>
           </div>
         </header>
+
+        {heroImage && (
+          <figure class="post-single__hero">
+            <img src={heroImage} alt="" width="1200" height="675" loading="eager" fetchpriority="high" decoding="async" />
+          </figure>
+        )}
+
+        <aside class="post-single__tldr" aria-label="In short">
+          <p class="post-single__tldr-label">In short</p>
+          <p class="post-single__tldr-text">{post.description}</p>
+          <p class="post-single__tldr-meta">{readTime} min read · {post.category} · <a href="#post-single-body">Jump to the article ↓</a></p>
+        </aside>
 
         {toc.length > 1 && (
           <details class="post-single__toc-mobile">
@@ -117,7 +129,7 @@ const jsonLd = buildBlogPostingSchema(entry, { fullUrl, heroImageUrl });
               </ul>
             </aside>
           )}
-          <div class="post-single__body" itemprop="articleBody">
+          <div class="post-single__body" id="post-single-body" itemprop="articleBody">
             <Content />
           </div>
         </div>
@@ -125,7 +137,7 @@ const jsonLd = buildBlogPostingSchema(entry, { fullUrl, heroImageUrl });
         <aside class="post-single__subscribe" aria-label="Subscribe">
           <div>
             <p class="post-single__subscribe-title">Get new articles by email</p>
-            <p class="post-single__subscribe-text">One essay when it is ready. No spam, and you can leave at any time.</p>
+            <p class="post-single__subscribe-text">One article when it’s ready. No spam, and you can leave at any time.</p>
           </div>
           <a class="post-single__subscribe-button" href="https://ashokdudhade.substack.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe free</a>
         </aside>
@@ -249,6 +261,18 @@ const jsonLd = buildBlogPostingSchema(entry, { fullUrl, heroImageUrl });
         });
         h.appendChild(a);
       });
+
+      // Hide the body copy of the hero image (shown large above).
+      var heroImg = document.querySelector('.post-single__hero img');
+      if (heroImg) {
+        var heroSrc = heroImg.getAttribute('src');
+        document.querySelectorAll('.post-single__body img').forEach(function (img) {
+          if (img.getAttribute('src') === heroSrc) {
+            var p = img.closest('p');
+            (p || img).style.display = 'none';
+          }
+        });
+      }
 
       // Hide the first body paragraph when it repeats the lede verbatim.
       var lede = document.querySelector('.post-single__lede');

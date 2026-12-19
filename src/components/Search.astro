@@ -6,13 +6,16 @@
     <circle cx="7" cy="7" r="4.5" />
     <path d="M10.5 10.5 L14 14" />
   </svg>
+  <span class="site-search__open-label">Search</span>
+  <kbd class="site-search__kbd" aria-hidden="true">⌘K</kbd>
 </button>
 
 <dialog id="search-dialog" class="site-search" aria-label="Search articles">
   <div class="site-search__box">
     <label class="site-search__label" for="search-input">Search articles</label>
+    <p class="site-search__sub">Find articles on agentic AI, architecture, and production systems.</p>
     <input id="search-input" class="site-search__input" type="search" placeholder="Try “agent”, “rust”, “cache”…" autocomplete="off" />
-    <p class="site-search__hint">Press / or Ctrl+K to open · Enter opens the first result · Esc closes</p>
+    <p class="site-search__hint">Press <kbd>/</kbd> or <kbd>Ctrl+K</kbd> to open · <kbd>Enter</kbd> opens the first result · <kbd>Esc</kbd> closes</p>
     <ul id="search-results" class="site-search__results"></ul>
     <button type="button" id="search-close" class="site-search__close">Close</button>
   </div>
