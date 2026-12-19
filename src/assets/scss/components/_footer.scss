@@ -3,32 +3,62 @@
 
 .site-footer {
   display: block;
-  margin-top: 4rem;
-  padding: 2rem 0 1.5rem;
+  margin-top: 5rem;
+  padding: 3rem 0 1.5rem;
   border-top: 1px solid var(--color-border);
 
   &__inner {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 1.25rem;
+    gap: 2rem;
 
     @include breakpoint-sm {
       flex-direction: row;
-      flex-wrap: wrap;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
     }
   }
 
-  &__nav {
-    order: 1;
-    width: 100%;
+  &__brand {
+    max-width: 420px;
+  }
 
-    @include breakpoint-sm {
-      width: auto;
-      order: 0;
-    }
+  &__brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--color-ink);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+  }
+
+  &__mark {
+    font-family: $typographic-font-mono;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-accent-ink);
+    background: var(--color-accent);
+    line-height: 1;
+    padding: 0.35rem 0.45rem;
+    border-radius: $radius-sm;
+  }
+
+  &__tagline {
+    margin: 0.85rem 0 1.1rem;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--color-muted-strong);
+  }
+
+  &__heading {
+    font-family: $typographic-font-mono;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin: 0 0 0.85rem;
   }
 
   &__nav-list {
@@ -36,8 +66,8 @@
     padding: 0;
     margin: 0;
     display: flex;
-    flex-wrap: wrap;
-    gap: 0 1.5rem;
+    flex-direction: column;
+    gap: 0.55rem;
   }
 
   &__nav-item {
@@ -46,17 +76,15 @@
   }
 
   &__nav-link {
-    font-family: $typographic-font-mono;
-    font-size: 12px;
+    font-size: 13.5px;
     font-weight: 500;
-    color: var(--color-muted);
+    color: var(--color-muted-strong);
     text-decoration: none;
-    padding: 0.25rem 0;
     transition: color 0.12s ease;
 
     &:hover,
     &:focus {
-      color: var(--color-ink);
+      color: var(--color-accent);
     }
 
     &--active {
@@ -64,15 +92,34 @@
     }
   }
 
-  &__copyright {
+  &__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  &__copyright,
+  &__built {
     color: var(--color-muted);
     font-family: $typographic-font-mono;
     font-size: 11px;
     margin: 0;
     letter-spacing: 0.02em;
 
-    @include breakpoint-sm {
-      text-align: right;
+    a {
+      color: var(--color-muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+
+      &:hover,
+      &:focus {
+        color: var(--color-accent);
+      }
     }
   }
 
@@ -81,10 +128,11 @@
   }
 
   .links__list {
-    display: flex;
+    display: inline-flex;
     flex-direction: row;
     flex-wrap: nowrap;
     gap: 0;
+    width: fit-content;
     border: 1px solid var(--color-border);
     border-radius: $radius-full;
     overflow: hidden;

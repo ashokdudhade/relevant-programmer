@@ -42,6 +42,13 @@ const formattedDate = new Intl.DateTimeFormat('en-US', {
   year: 'numeric',
 }).format(post.date);
 
+const sortedPosts = (await getCollection('blog', (p) => !p.data.draft)).sort(
+  (a, b) => a.data.date.valueOf() - b.data.date.valueOf(),
+);
+const currentIndex = sortedPosts.findIndex((p) => p.id === entry.id);
+const prevPost = currentIndex > 0 ? sortedPosts[currentIndex - 1] : null;
+const nextPost = currentIndex >= 0 && currentIndex < sortedPosts.length - 1 ? sortedPosts[currentIndex + 1] : null;
+
 const allPosts = (await getCollection('blog', (p) => !p.data.draft && p.id !== entry.id))
   .map((p) => ({
     entry: p,
@@ -66,6 +73,7 @@ const jsonLd = buildBlogPostingSchema(entry, { fullUrl, heroImageUrl });
   jsonLd={jsonLd}
 >
   <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" hidden>↑ Top</button>
   <main id="main-content" class="content">
     <div class="content__inner">
       <a class="post-single__home-button" href="/">← All articles</a>
@@ -124,6 +132,23 @@ const jsonLd = buildBlogPostingSchema(entry, { fullUrl, heroImageUrl });
         </footer>
       </article>
 
+      {(prevPost || nextPost) && (
+        <nav class="post-single__prevnext" aria-label="More articles">
+          {prevPost ? (
+            <a class="post-single__prevnext-link" href={postPath(prevPost.data.path)}>
+              <span class="post-single__prevnext-label">← Older article</span>
+              <span class="post-single__prevnext-title">{prevPost.data.title}</span>
+            </a>
+          ) : <span></span>}
+          {nextPost ? (
+            <a class="post-single__prevnext-link post-single__prevnext-link--next" href={postPath(nextPost.data.path)}>
+              <span class="post-single__prevnext-label">Newer article →</span>
+              <span class="post-single__prevnext-title">{nextPost.data.title}</span>
+            </a>
+          ) : <span></span>}
+        </nav>
+      )}
+
       {allPosts.length > 0 && (
         <section class="post-single__related" aria-labelledby="related-heading">
           <h2 id="related-heading" class="post-single__related-title">Keep reading</h2>
@@ -148,6 +173,33 @@ const jsonLd = buildBlogPostingSchema(entry, { fullUrl, heroImageUrl });
   </main>
   <script is:inline>
     (function () {
+      // Add a hover anchor to each heading so readers can copy a section link.
+      document.querySelectorAll('.post-single__body h2[id], .post-single__body h3[id]').forEach(function (h) {
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.className = 'heading-anchor';
+        a.textContent = '#';
+        a.setAttribute('aria-label', 'Link to this section');
+        a.addEventListener('click', function () {
+          var url = window.location.origin + window.location.pathname + '#' + h.id;
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).catch(function () {});
+        });
+        h.appendChild(a);
+      });
+
+      // Hide the first body paragraph when it repeats the lede verbatim.
+      var lede = document.querySelector('.post-single__lede');
+      var firstPara = document.querySelector('.post-single__body > p');
+      if (lede && firstPara) {
+        var norm = function (s) { return s.replace(/\s+/g, ' ').trim().toLowerCase(); };
+        var a = norm(lede.textContent).replace(/\.( \.)+$/, '').replace(/…$/, '');
+        var b = norm(firstPara.textContent);
+        if (b && (b === a || b.indexOf(a.slice(0, 80)) === 0 || a.indexOf(b.slice(0, 80)) === 0)) {
+          firstPara.style.display = 'none';
+          firstPara.setAttribute('data-duplicate-lede', 'true');
+        }
+      }
+
       var bar = document.getElementById('reading-progress-bar');
       if (!bar) return;
       var ticking = false;
@@ -158,10 +210,52 @@ const jsonLd = buildBlogPostingSchema(entry, { fullUrl, heroImageUrl });
         bar.style.transform = 'scaleX(' + p + ')';
         ticking = false;
       }
+      var topBtn = document.getElementById('back-to-top');
+      function updateTopBtn(p) {
+        if (topBtn) topBtn.hidden = p < 0.15;
+      }
+      if (topBtn) {
+        topBtn.addEventListener('click', function () {
+          var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+        });
+      }
+      var _update = update;
+      update = function () {
+        _update();
+        var el = document.documentElement;
+        var max = el.scrollHeight - el.clientHeight;
+        updateTopBtn(max > 0 ? el.scrollTop / max : 0);
+      };
       window.addEventListener('scroll', function () {
         if (!ticking) { ticking = true; requestAnimationFrame(update); }
       }, { passive: true });
       update();
+
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.post-single__toc-item a'));
+      if (tocLinks.length && 'IntersectionObserver' in window) {
+        var byId = {};
+        tocLinks.forEach(function (link) {
+          byId[link.getAttribute('href').slice(1)] = link;
+        });
+        var setActive = function (id) {
+          tocLinks.forEach(function (link) {
+            var active = link === byId[id];
+            link.classList.toggle('is-active', active);
+            if (active) link.setAttribute('aria-current', 'true');
+            else link.removeAttribute('aria-current');
+          });
+        };
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) setActive(entry.target.id);
+          });
+        }, { rootMargin: '-96px 0px -65% 0px' });
+        Object.keys(byId).forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) observer.observe(el);
+        });
+      }
     })();
   </script>
 </Layout>

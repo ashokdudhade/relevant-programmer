@@ -3,11 +3,21 @@ import { siteMetadata } from '../data/site';
 import Links from './Links.astro';
 
 const { copyright, menu } = siteMetadata;
+const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <a href="/" class="site-footer__brand-link">
+        <span class="site-footer__mark" aria-hidden="true">[rp]</span>
+        <span class="site-footer__name">{siteMetadata.title}</span>
+      </a>
+      <p class="site-footer__tagline">Notes on AI, systems, and shipping software that holds up in production.</p>
+      <Links />
+    </div>
     <nav class="site-footer__nav" aria-label="Site">
+      <p class="site-footer__heading">Explore</p>
       <ul class="site-footer__nav-list">
         {menu.map((item) => {
           const isActive = item.path === '/'
@@ -24,9 +34,20 @@ const { copyright, menu } = siteMetadata;
             </li>
           );
         })}
+        <li class="site-footer__nav-item">
+          <a href="/categories/" class:list={['site-footer__nav-link', Astro.url.pathname.startsWith('/categories') && 'site-footer__nav-link--active']}>Topics</a>
+        </li>
+        <li class="site-footer__nav-item">
+          <a href="/tags/" class:list={['site-footer__nav-link', Astro.url.pathname.startsWith('/tags') && 'site-footer__nav-link--active']}>Tags</a>
+        </li>
+        <li class="site-footer__nav-item">
+          <a href="/rss.xml" class="site-footer__nav-link">RSS</a>
+        </li>
       </ul>
     </nav>
-    <Links />
-    <p class="site-footer__copyright">{copyright}</p>
+  </div>
+  <div class="site-footer__bottom">
+    <p class="site-footer__copyright">{year} {siteMetadata.author.name}. {copyright}</p>
+    <p class="site-footer__built">Built with Astro · <a href="/llms.txt">llms.txt</a></p>
   </div>
 </footer>
