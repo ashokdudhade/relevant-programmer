@@ -5,7 +5,7 @@
 @use "../mixins" as *;
 
 html {
-  font-size: $typographic-root-font-size;
+  font-size: $typographic-root-font-size * 1%;
   background: var(--color-bg);
 }
 
