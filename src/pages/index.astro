@@ -122,9 +122,15 @@ const lastUpdated = posts[0]
           <h2 id="home-posts-heading" class="home__section-title">
             <span class="home__section-marker" aria-hidden="true">/</span> articles
           </h2>
-          <span class="home__section-meta">{postCount} total</span>
+          <span class="home__section-meta" id="home-post-count">{postCount} total</span>
         </header>
-        <div class="post-list post-list--grid">
+        <div class="home__filters" role="group" aria-label="Filter articles by topic">
+          <button type="button" class="home__filter is-active" data-filter="all" aria-pressed="true">All</button>
+          {categories.map(({ name, slug }) => (
+            <button type="button" class="home__filter" data-filter={slug} aria-pressed="false">{name.toLowerCase()}</button>
+          ))}
+        </div>
+        <div class="post-list post-list--grid" id="home-post-grid">
           {rest.map((entry, idx) => (
             <Post
               variant="card"
@@ -143,4 +149,30 @@ const lastUpdated = posts[0]
       </section>
     )}
   </main>
+  <script is:inline>
+    (function () {
+      var buttons = Array.prototype.slice.call(document.querySelectorAll('.home__filter'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('#home-post-grid .post'));
+      var count = document.getElementById('home-post-count');
+      if (!buttons.length || !cards.length) return;
+      var total = cards.length;
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-filter');
+          buttons.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          var visible = 0;
+          cards.forEach(function (card) {
+            var show = filter === 'all' || card.getAttribute('data-category') === filter;
+            card.style.display = show ? '' : 'none';
+            if (show) visible++;
+          });
+          if (count) count.textContent = filter === 'all' ? (total + 1) + ' total' : visible + ' shown';
+        });
+      });
+    })();
+  </script>
 </Layout>

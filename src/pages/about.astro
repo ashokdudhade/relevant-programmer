@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Links from '../components/Links.astro';
 import { getCollection, render } from 'astro:content';
 import { siteMetadata } from '../data/site';
 import { buildAboutSchema } from '../utils/schema';
@@ -21,6 +22,18 @@ const description = `${siteMetadata.author.name} — ${siteMetadata.subtitle}. E
   <main id="main-content" class="content">
     <div class="content__inner">
       <article class="page">
+        <div class="about-card">
+          <img class="about-card__photo" src="/profile-pic.jpg" alt={siteMetadata.author.name} width="96" height="96" />
+          <div class="about-card__info">
+            <p class="about-card__name">{siteMetadata.author.name}</p>
+            <p class="about-card__role">{siteMetadata.subtitle}</p>
+            <p class="about-card__bio">Engineering leader writing about agentic AI, production systems, and software that scales.</p>
+          </div>
+          <div class="about-card__links">
+            <Links />
+            <a class="about-card__cta" href="/">Read articles →</a>
+          </div>
+        </div>
         <h1 class="page__title">{pageTitle}</h1>
         <div class="page__body">
           {Content && <Content />}

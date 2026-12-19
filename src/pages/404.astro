@@ -1,6 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Post from '../components/Post.astro';
+import { getCollection } from 'astro:content';
 import { siteMetadata } from '../data/site';
+import { categorySlug, estimateReadTime, extractFirstImage, postPath } from '../utils/blog';
+
+const recent = (await getCollection('blog', (p) => !p.data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
 ---
 
 <Layout
@@ -10,13 +17,111 @@ import { siteMetadata } from '../data/site';
 >
   <main id="main-content" class="content">
     <div class="content__inner">
-      <div class="page">
-        <h1 class="page__title">Page not found</h1>
+      <div class="page not-found">
+        <p class="not-found__code" aria-hidden="true">404</p>
+        <h1 class="page__title not-found__title">Page not found</h1>
         <div class="page__body">
           <p>The page you're looking for doesn't exist or has been moved.</p>
-          <p><a href="/">Go to homepage</a> or <a href="/">browse all articles</a>.</p>
         </div>
+        <nav class="not-found__actions" aria-label="Recover">
+          <a class="not-found__action not-found__action--primary" href="/">Browse all articles</a>
+          <a class="not-found__action" href="/categories/">Explore topics</a>
+          <a class="not-found__action" href="/about/">About the author</a>
+        </nav>
+        {recent.length > 0 && (
+          <section class="not-found__recent" aria-labelledby="not-found-recent">
+            <h2 id="not-found-recent" class="not-found__recent-title">Start with the latest</h2>
+            <div class="post-list post-list--grid">
+              {recent.map((entry) => (
+                <Post
+                  variant="card"
+                  title={entry.data.title}
+                  date={entry.data.date}
+                  category={entry.data.category}
+                  description={entry.data.description}
+                  slug={postPath(entry.data.path)}
+                  categorySlug={categorySlug(entry.data.category)}
+                  image={extractFirstImage(entry.body)}
+                  readTime={estimateReadTime(entry.body)}
+                />
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </div>
   </main>
 </Layout>
+
+<style lang="scss">
+  @use "../assets/scss/variables" as *;
+
+  .not-found {
+    &__code {
+      font-family: $font-display;
+      font-size: 4.5rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--color-accent);
+      margin: 0 0 0.5rem;
+    }
+
+    &__title {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    &__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 1.5rem 0 0;
+    }
+
+    &__action {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.7rem 1.1rem;
+      border: 1px solid var(--color-border-strong);
+      border-radius: $radius-full;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-ink);
+      background: var(--color-bg);
+      text-decoration: none;
+
+      &:hover,
+      &:focus {
+        background: var(--color-ink);
+        color: var(--color-bg);
+      }
+
+      &--primary {
+        background: var(--color-ink);
+        color: var(--color-bg);
+
+        &:hover,
+        &:focus {
+          background: var(--color-accent);
+          border-color: var(--color-accent);
+          color: var(--color-accent-ink);
+        }
+      }
+    }
+
+    &__recent {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--color-border);
+    }
+
+    &__recent-title {
+      font-family: $font-display;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin: 0 0 1.25rem;
+      color: var(--color-ink);
+    }
+  }
+</style>

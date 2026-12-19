@@ -23,7 +23,7 @@ const isCard = variant === 'card';
 const indexLabel = typeof index === 'number' ? String(index + 1).padStart(2, '0') : null;
 ---
 
-<article class:list={['post', isCard && 'post--card', !isCard && 'post--list']}>
+<article class:list={['post', isCard && 'post--card', !isCard && 'post--list']} data-category={categorySlug}>
   {isCard && (
     <a href={slug} class="post__media" tabindex="-1" aria-hidden="true">
       {image ? (

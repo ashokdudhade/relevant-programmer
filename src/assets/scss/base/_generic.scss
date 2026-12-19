@@ -198,6 +198,107 @@ figcaption {
   }
 }
 
+.about-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  margin-bottom: 2.5rem;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: $radius-xl;
+  box-shadow: $shadow-md;
+
+  &__photo {
+    width: 88px;
+    height: 88px;
+    margin: 0;
+    border-radius: $radius-full;
+    object-fit: cover;
+    border: 2px solid var(--color-accent);
+    flex-shrink: 0;
+  }
+
+  &__info {
+    flex: 1 1 260px;
+    min-width: 0;
+  }
+
+  &__name {
+    font-family: $font-display;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    margin: 0 0 0.2rem;
+  }
+
+  &__role {
+    font-family: $typographic-font-mono;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin: 0 0 0.5rem;
+  }
+
+  &__bio {
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--color-muted-strong);
+    margin: 0;
+    max-width: 52ch;
+  }
+
+  &__links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+
+    .links__list {
+      display: flex;
+      gap: 0;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border: 1px solid var(--color-border);
+      border-radius: $radius-full;
+      overflow: hidden;
+    }
+
+    .links__list-item a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      color: var(--color-muted);
+      text-decoration: none;
+
+      &:hover,
+      &:focus {
+        background: var(--color-surface-alt);
+        color: var(--color-ink);
+      }
+    }
+  }
+
+  &__cta {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-accent);
+    text-decoration: none;
+
+    &:hover,
+    &:focus {
+      color: var(--color-accent-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+}
+
 @include breakpoint-sm {
   figure.float-left,
   figure.float-right {
