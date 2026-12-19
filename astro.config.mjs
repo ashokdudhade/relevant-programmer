@@ -68,6 +68,10 @@ const { postLastmodByUrl, tagPostCounts } = loadBlogMetaFromDisk();
 export default defineConfig({
   site: SITE,
   trailingSlash: 'always',
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: 'hover',
+  },
   integrations: [
     sitemap({
       filter: (page) => {
