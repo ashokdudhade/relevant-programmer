@@ -86,6 +86,8 @@
     flex-wrap: nowrap;
     gap: 0;
     border: 1px solid var(--color-border);
+    border-radius: $radius-full;
+    overflow: hidden;
   }
 
   .links__list-item {
