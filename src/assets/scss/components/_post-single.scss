@@ -376,6 +376,55 @@
       line-height: 1.55;
     }
 
+    .code-block {
+      position: relative;
+
+      pre {
+        margin: 1.5rem 0;
+      }
+    }
+
+    .code-copy {
+      position: absolute;
+      top: 2rem;
+      right: 0.6rem;
+      z-index: 2;
+      padding: 0.3rem 0.65rem;
+      border: 1px solid var(--color-border-strong);
+      border-radius: $radius-full;
+      background: var(--color-surface-raised);
+      color: var(--color-muted-strong);
+      font-family: $typographic-font-mono;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.15s ease, color 0.12s ease, border-color 0.12s ease;
+
+      &:hover,
+      &:focus-visible {
+        color: var(--color-accent);
+        border-color: var(--color-accent);
+      }
+
+      &.is-copied {
+        color: var(--color-accent);
+        border-color: var(--color-accent);
+        opacity: 1;
+      }
+    }
+
+    .code-block:hover .code-copy,
+    .code-block:focus-within .code-copy {
+      opacity: 1;
+    }
+
+    @media (hover: none) {
+      .code-copy {
+        opacity: 1;
+      }
+    }
+
     :not(pre) > code {
       background: var(--color-code-bg);
       padding: 0.15em 0.4em;

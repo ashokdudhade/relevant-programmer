@@ -202,6 +202,40 @@ const jsonLd = buildBlogPostingSchema(entry, { fullUrl, heroImageUrl });
   </main>
   <script is:inline>
     (function () {
+      // Add a copy button to each code block.
+      document.querySelectorAll('.post-single__body pre').forEach(function (pre) {
+        var wrap = document.createElement('div');
+        wrap.className = 'code-block';
+        pre.parentNode.insertBefore(wrap, pre);
+        wrap.appendChild(pre);
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy';
+        btn.textContent = 'Copy';
+        btn.setAttribute('aria-label', 'Copy code block');
+        btn.addEventListener('click', function () {
+          var text = (pre.querySelector('code') || pre).innerText.replace(/\n$/, '');
+          function done() {
+            btn.textContent = 'Copied';
+            btn.classList.add('is-copied');
+            setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('is-copied'); }, 1600);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(function () { fallback(); });
+          } else fallback();
+          function fallback() {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); done(); } catch (e) {}
+            document.body.removeChild(ta);
+          }
+        });
+        wrap.appendChild(btn);
+      });
+
       // Add a hover anchor to each heading so readers can copy a section link.
       document.querySelectorAll('.post-single__body h2[id], .post-single__body h3[id]').forEach(function (h) {
         var a = document.createElement('a');
