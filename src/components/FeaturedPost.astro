@@ -26,7 +26,7 @@ const dateTime = date.toISOString().split('T')[0];
     <a href={categorySlug} class="featured-post__category">{category}</a>
   </div>
 
-  <a href={slug} class="featured-post__media" tabindex="-1" aria-hidden="true">
+  <a href={slug} class="featured-post__media" tabindex="-1" aria-label={title}>
     {image ? (
       <img
         src={image}

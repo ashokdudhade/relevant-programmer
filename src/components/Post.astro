@@ -25,7 +25,7 @@ const indexLabel = typeof index === 'number' ? String(index + 1).padStart(2, '0'
 
 <article class:list={['post', isCard && 'post--card', !isCard && 'post--list']} data-category={categorySlug}>
   {isCard && (
-    <a href={slug} class="post__media" tabindex="-1" aria-hidden="true">
+    <a href={slug} class="post__media" tabindex="-1" aria-label={title}>
       {image ? (
         <img
           src={image}
