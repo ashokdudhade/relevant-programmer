@@ -28,6 +28,7 @@ const topicCount = categories.length;
 const lastUpdated = posts[0]
   ? new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'short' }).format(posts[0].data.date)
   : null;
+const focusAreas = ['Agentic AI', 'Production systems', 'Architecture', 'Engineering leadership'];
 ---
 
 <Layout
@@ -41,24 +42,36 @@ const lastUpdated = posts[0]
     <section class="home__hero" aria-labelledby="home-intro">
       <div class="home__intro">
         <p class="home__eyebrow">
-          <span class="home__eyebrow-mark" aria-hidden="true">●</span>
-          {siteMetadata.author.name} — {siteMetadata.subtitle}
+          <span class="home__eyebrow-dot" aria-hidden="true"></span>
+          New articles on agentic AI &amp; production software
+          <span class="home__eyebrow-badge">AI-ready</span>
         </p>
         <h1 id="home-intro" class="home__title">
-          Notes on <em>AI</em>, systems, and shipping software that holds up in production.
+          Software that holds up <em>after</em> the demo.
         </h1>
         <p class="home__lede">
-          Long-form writing on engineering, agentic tools, and the lessons that only show up after deploy.
+          Long-form, field-tested notes on agentic AI, system architecture, and leading
+          engineering teams — for builders who ship to production, not just to a keynote.
         </p>
         <div class="home__actions">
           <a class="home__action home__action--primary" href="#home-posts">
-            Read articles
-            <span aria-hidden="true">→</span>
+            Start reading <span aria-hidden="true">→</span>
           </a>
-          <a class="home__action home__action--secondary" href="/about/">
-            About
+          <a class="home__action home__action--secondary" href="https://ashokdudhade.substack.com/subscribe" target="_blank" rel="noopener noreferrer">
+            Subscribe free
           </a>
         </div>
+        <div class="home__author">
+          <img class="home__author-photo" src="/profile-pic.jpg" alt="" width="44" height="44" loading="lazy" />
+          <div class="home__author-text">
+            <span class="home__author-name">{siteMetadata.author.name}</span>
+            <span class="home__author-role">{siteMetadata.subtitle} · 16+ yrs in distributed systems</span>
+          </div>
+          <a class="home__author-link" href="/about/">About →</a>
+        </div>
+        <ul class="home__focus" aria-label="Focus areas">
+          {focusAreas.map((f) => <li>{f}</li>)}
+        </ul>
       </div>
 
       {featured && (
@@ -77,40 +90,45 @@ const lastUpdated = posts[0]
 
     <div class="home__statusbar" role="presentation">
       <span class="home__statusbar-item">
-        <span class="home__statusbar-key">articles</span>
         <span class="home__statusbar-val">{String(postCount).padStart(2, '0')}</span>
+        <span class="home__statusbar-key">articles</span>
       </span>
       <span class="home__statusbar-item">
-        <span class="home__statusbar-key">topics</span>
         <span class="home__statusbar-val">{String(topicCount).padStart(2, '0')}</span>
+        <span class="home__statusbar-key">topics</span>
       </span>
       {lastUpdated && (
         <span class="home__statusbar-item">
-          <span class="home__statusbar-key">updated</span>
           <span class="home__statusbar-val">{lastUpdated}</span>
+          <span class="home__statusbar-key">last updated</span>
         </span>
       )}
       <span class="home__statusbar-item home__statusbar-item--feed">
+        <span class="home__statusbar-key">For machines:</span>
         <a href="/llms.txt" class="home__statusbar-link">llms.txt</a>
         <span aria-hidden="true">·</span>
-        <a href="/rss.xml" class="home__statusbar-link">rss</a>
+        <a href="/rss.xml" class="home__statusbar-link">RSS</a>
         <span aria-hidden="true">·</span>
-        <a href={`https://github.com/${siteMetadata.author.github}`} class="home__statusbar-link" rel="noopener">github</a>
+        <a href="/sitemap-index.xml" class="home__statusbar-link">Sitemap</a>
       </span>
     </div>
 
     <section class="home__section home__section--topics" aria-labelledby="home-topics">
       <header class="home__section-header">
-        <h2 id="home-topics" class="home__section-title">
-          <span class="home__section-marker" aria-hidden="true">/</span> topics
-        </h2>
-        <a class="home__section-link" href="/categories/">all topics →</a>
+        <div>
+          <h2 id="home-topics" class="home__section-title">Browse by topic</h2>
+          <p class="home__section-sub">Start where your current problem lives.</p>
+        </div>
+        <a class="home__section-link" href="/categories/">All topics →</a>
       </header>
       <nav class="home__topics" aria-label="Topics">
         {categories.slice(0, 8).map(({ name, count, slug }) => (
           <a class="home__topic" href={slug}>
             <span class="home__topic-name">{name}</span>
-            <span class="home__topic-count">{String(count).padStart(2, '0')}</span>
+            <span class="home__topic-meta">
+              <span class="home__topic-count">{count} {count === 1 ? 'article' : 'articles'}</span>
+              <span class="home__topic-arrow" aria-hidden="true">→</span>
+            </span>
           </a>
         ))}
       </nav>
@@ -119,16 +137,16 @@ const lastUpdated = posts[0]
     {rest.length > 0 && (
       <section id="home-posts" class="home__section home__section--posts" aria-labelledby="home-posts-heading">
         <header class="home__section-header">
-          <h2 id="home-posts-heading" class="home__section-title">
-            <span class="home__section-marker" aria-hidden="true">/</span> articles
-          </h2>
-          <span class="home__section-meta" id="home-post-count" aria-live="polite">{postCount} total</span>
+          <div>
+            <h2 id="home-posts-heading" class="home__section-title">All articles</h2>
+            <p class="home__section-sub" id="home-post-count" aria-live="polite">{postCount} articles · newest first</p>
+          </div>
         </header>
         <div class="home__toolbar">
           <div class="home__filters" role="group" aria-label="Filter articles by topic">
-            <button type="button" class="home__filter is-active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="home__filter is-active" data-filter="all" aria-pressed="true">All topics</button>
             {categories.map(({ name, slug }) => (
-              <button type="button" class="home__filter" data-filter={slug} aria-pressed="false">{name.toLowerCase()}</button>
+              <button type="button" class="home__filter" data-filter={slug} aria-pressed="false">{name}</button>
             ))}
           </div>
           <label class="home__sort">
@@ -157,33 +175,75 @@ const lastUpdated = posts[0]
             />
           ))}
         </div>
+        <p class="home__empty" id="home-empty" hidden>No articles in this topic yet. <button type="button" id="home-empty-reset">Show all topics</button></p>
       </section>
     )}
+
+    <section class="home__newsletter" aria-labelledby="home-newsletter">
+      <div class="home__newsletter-copy">
+        <p class="home__newsletter-eyebrow">Newsletter</p>
+        <h2 id="home-newsletter" class="home__newsletter-title">One article, when it&rsquo;s ready. No noise.</h2>
+        <p class="home__newsletter-text">Join readers building with AI in production. Unsubscribe anytime — and every article stays free here and in your RSS reader.</p>
+      </div>
+      <div class="home__newsletter-actions">
+        <a class="home__action home__action--primary home__action--light" href="https://ashokdudhade.substack.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe free →</a>
+        <a class="home__newsletter-rss" href="/rss.xml">Prefer RSS? Subscribe via feed →</a>
+      </div>
+    </section>
+
+    <section class="home__ai" aria-labelledby="home-ai">
+      <div class="home__ai-head">
+        <p class="home__ai-eyebrow">Built for the AI era</p>
+        <h2 id="home-ai" class="home__ai-title">Readable by humans. Citable by machines.</h2>
+        <p class="home__ai-text">Most blogs are invisible to the tools your readers now use to find answers. This one isn&rsquo;t — it ships with the machine-readable layer already in place, so agents and search can quote it accurately.</p>
+      </div>
+      <ul class="home__ai-grid">
+        <li class="home__ai-card">
+          <span class="home__ai-card-title">llms.txt</span>
+          <span class="home__ai-card-text">A curated, plain-text guide to the whole site for LLMs and agents.</span>
+          <a href="/llms.txt">View llms.txt →</a>
+        </li>
+        <li class="home__ai-card">
+          <span class="home__ai-card-title">Structured data</span>
+          <span class="home__ai-card-text">Article, author, and breadcrumb schema on every article for rich results.</span>
+          <a href="/sitemap-index.xml">See the sitemap →</a>
+        </li>
+        <li class="home__ai-card">
+          <span class="home__ai-card-title">RSS + clean semantics</span>
+          <span class="home__ai-card-text">Semantic HTML, dated feeds, and canonical URLs — no scraping required.</span>
+          <a href="/rss.xml">Open the feed →</a>
+        </li>
+      </ul>
+    </section>
   </main>
   <script is:inline>
     (function () {
       var buttons = Array.prototype.slice.call(document.querySelectorAll('.home__filter'));
       var cards = Array.prototype.slice.call(document.querySelectorAll('#home-post-grid .post'));
       var count = document.getElementById('home-post-count');
+      var empty = document.getElementById('home-empty');
+      var reset = document.getElementById('home-empty-reset');
       if (!buttons.length || !cards.length) return;
-      var total = cards.length;
-      buttons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var filter = btn.getAttribute('data-filter');
-          buttons.forEach(function (b) {
-            var active = b === btn;
-            b.classList.toggle('is-active', active);
-            b.setAttribute('aria-pressed', active ? 'true' : 'false');
-          });
-          var visible = 0;
-          cards.forEach(function (card) {
-            var show = filter === 'all' || card.getAttribute('data-category') === filter;
-            card.style.display = show ? '' : 'none';
-            if (show) visible++;
-          });
-          if (count) count.textContent = filter === 'all' ? (total + 1) + ' total' : visible + ' shown';
+      var total = cards.length + 1;
+      function apply(filter, label) {
+        buttons.forEach(function (b) {
+          var active = b.getAttribute('data-filter') === filter;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
+        var visible = 0;
+        cards.forEach(function (card) {
+          var show = filter === 'all' || card.getAttribute('data-category') === filter;
+          card.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+        if (empty) empty.hidden = visible !== 0;
+        if (count) count.textContent = filter === 'all' ? total + ' articles · newest first' : visible + ' of ' + total + ' articles' + (label ? ' · ' + label : '');
+      }
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () { apply(btn.getAttribute('data-filter'), btn.textContent.trim()); });
       });
+      if (reset) reset.addEventListener('click', function () { apply('all', ''); });
       var grid = document.getElementById('home-post-grid');
       var sort = document.getElementById('home-sort');
       if (grid && sort) {

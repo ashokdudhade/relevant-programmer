@@ -184,6 +184,10 @@ figcaption {
   }
 }
 
+.page__eyebrow {
+  display: inline-flex; padding: .4rem .7rem; border-radius: $radius-full; background: var(--color-accent-soft); color: var(--color-accent);
+  font-family: $typographic-font-mono; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 1.1rem;
+}
 .page__title {
   font-family: $font-display;
   font-size: 1.5rem;
@@ -193,9 +197,29 @@ figcaption {
   color: var(--color-ink);
   text-transform: none;
 
-  @include breakpoint-sm {
-    font-size: 1.875rem;
-  }
+  @include breakpoint-sm { font-size: 1.875rem; }
+  &--large { font-size: 2.2rem; line-height: 1.1; max-width: 18ch; text-wrap: balance; @include breakpoint-sm { font-size: 2.9rem; } }
+}
+.page__lede { font-size: 1.05rem; line-height: 1.65; color: var(--color-muted-strong); max-width: 60ch; margin: 0 0 2rem; }
+.page__header { margin-bottom: 2rem; .page__title { margin-bottom: .6rem; } .page__lede { margin-bottom: 0; } }
+
+.about-pillars {
+  display: grid; gap: .9rem; grid-template-columns: 1fr; margin: 0 0 2.5rem;
+  @include breakpoint-sm { grid-template-columns: repeat(3, minmax(0,1fr)); }
+}
+.about-pillar {
+  padding: 1.25rem; border: 1px solid var(--color-border); border-radius: $radius-lg; background: var(--color-surface-raised); box-shadow: $shadow-sm;
+  h2 { font-family: $font-display; font-size: 1.05rem; font-weight: 600; margin: 0 0 .5rem; color: var(--color-ink); }
+  p { font-size: 13.5px; line-height: 1.6; color: var(--color-muted-strong); margin: 0; }
+}
+.about-cta {
+  margin-top: 3rem; padding: 1.6rem 1.7rem; border-radius: $radius-xl; background: var(--color-panel); color: var(--color-panel-fg);
+  display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; justify-content: space-between; box-shadow: $shadow-md;
+  &__title { font-family: $font-display; font-size: 1.3rem; font-weight: 600; margin: 0 0 .35rem; color: #fff; }
+  &__text { font-size: 13.5px; line-height: 1.55; opacity: .92; margin: 0; max-width: 46ch; }
+  &__actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+  &__primary { padding: .75rem 1.15rem; border-radius: $radius-full; background: #fff; color: #1d3a66; font-size: 13px; font-weight: 700; text-decoration: none; &:hover { color: #1d3a66; transform: translateY(-1px); } }
+  &__ghost { padding: .75rem 1.15rem; border-radius: $radius-full; border: 1px solid rgba(255,255,255,.5); color: #fff; font-size: 13px; font-weight: 600; text-decoration: none; &:hover { color: #fff; background: rgba(255,255,255,.12); } }
 }
 
 .about-card {

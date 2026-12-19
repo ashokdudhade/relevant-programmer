@@ -2,233 +2,64 @@
 @use "../mixins" as *;
 
 .post {
-  display: flex;
-  flex-direction: column;
-  background: transparent;
-  border: none;
-  transition: opacity 0.15s ease;
-
+  display: flex; flex-direction: column; background: var(--color-surface-raised);
+  border: 1px solid var(--color-border); border-radius: $radius-xl; overflow: hidden;
+  box-shadow: $shadow-sm; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  &:hover { transform: translateY(-4px); box-shadow: $shadow-hover; border-color: color-mix(in srgb, var(--color-accent) 35%, var(--color-border)); }
   &__media {
-    position: relative;
-    display: block;
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    background: var(--color-surface-alt);
-    border: 1px solid var(--color-border);
-    border-radius: $radius-lg;
-    text-decoration: none;
-    transition: border-color 0.15s ease, box-shadow 0.2s ease;
-
-    img {
-      width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      margin: 0;
-      transition: transform 0.5s ease;
-    }
-
-    // Orange accent line that draws across the top on hover
-    &::after {
-      content: "";
-      position: absolute;
-      top: -1px;
-      left: -1px;
-      right: -1px;
-      height: 2px;
-      background: var(--color-accent);
-      transform: scaleX(0);
-      transform-origin: left center;
-      transition: transform 0.3s ease;
-    }
+    position: relative; display: block; aspect-ratio: 16/9; overflow: hidden;
+    background: var(--color-surface-alt); text-decoration: none;
+    img { width: 100%; height: 100%; object-fit: cover; margin: 0; transition: transform .5s ease; }
+    &::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(8,7,19,.28)); opacity: 0; transition: opacity .25s ease; }
   }
-
-  &:hover &__media {
-    border-color: var(--color-border-strong);
-    box-shadow: $shadow-md;
-
-    img {
-      transform: scale(1.03);
-    }
-
-    &::after {
-      transform: scaleX(1);
-    }
+  &:hover &__media { img { transform: scale(1.04); } &::after { opacity: 1; } }
+  &__media-badge {
+    position: absolute; left: .8rem; top: .8rem; z-index: 1; padding: .3rem .6rem; border-radius: $radius-full;
+    background: color-mix(in srgb, var(--color-surface-raised) 88%, transparent); backdrop-filter: blur(8px);
+    border: 1px solid var(--color-border); font-family: $typographic-font-mono; font-size: 10.5px; font-weight: 600;
+    letter-spacing: .03em; text-transform: lowercase; color: var(--color-accent);
   }
-
   &__placeholder {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.35rem;
-    width: 100%;
-    height: 100%;
-    padding: 1rem;
-    text-align: center;
-    background:
-      linear-gradient(to right, var(--color-border) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--color-border) 1px, transparent 1px),
-      var(--color-accent-soft);
-    background-size: 28px 28px, 28px 28px, auto;
-
-    &::before {
-      content: "[rp]";
-      font-family: $typographic-font-mono;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--color-accent);
-      letter-spacing: 0.08em;
-    }
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: .4rem;
+    width: 100%; height: 100%; padding: 1.25rem;
+    background: linear-gradient(135deg, var(--color-accent-soft), transparent 55%), linear-gradient(to right, var(--color-border) 1px, transparent 1px), linear-gradient(to bottom, var(--color-border) 1px, transparent 1px), var(--color-surface-alt);
+    background-size: auto, 28px 28px, 28px 28px, auto;
   }
-
-  &__placeholder-label {
-    font-family: $font-display;
-    font-size: 1.35rem;
-    font-weight: 600;
-    color: var(--color-ink);
-    text-transform: capitalize;
-    letter-spacing: -0.01em;
-    line-height: 1.15;
-  }
-
-  &__content {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    padding: 1rem 0 0;
-  }
-
-  &__meta {
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-    margin-bottom: 0.625rem;
-    font-family: $typographic-font-mono;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    color: var(--color-muted);
-  }
-
-  &__index {
-    color: var(--color-muted);
-  }
-
-  &__category {
-    color: var(--color-accent);
-    background: var(--color-accent-soft);
-    border-radius: $radius-full;
-    padding: 0.18rem 0.55rem;
-    text-decoration: none;
-    text-transform: lowercase;
-    transition: color 0.12s ease, background 0.12s ease;
-
-    &:hover,
-    &:focus {
-      color: var(--color-accent-hover);
-    }
-  }
-
-  &__readtime {
-    color: var(--color-muted);
-    white-space: nowrap;
-  }
-
-  &__date {
-    color: var(--color-muted);
-    white-space: nowrap;
-    margin-left: auto;
-  }
-
+  &__placeholder-mark { font-family: $typographic-font-mono; font-size: 11px; font-weight: 700; color: var(--btn-fg); background: var(--gradient-accent); padding: .4rem .5rem; border-radius: 8px; line-height: 1; }
+  &__placeholder-label { font-family: $font-display; font-size: 1.4rem; font-weight: 600; color: var(--color-ink); text-transform: capitalize; line-height: 1.15; }
+  &__content { display: flex; flex-direction: column; flex: 1; padding: 1.15rem 1.25rem 1.3rem; }
+  &__meta { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin-bottom: .65rem; font-family: $typographic-font-mono; font-size: 11px; font-weight: 500; color: var(--color-muted); }
+  &__index { color: var(--color-brass); font-weight: 600; }
+  &__category { color: var(--color-accent); font-weight: 600; text-decoration: none; text-transform: lowercase; &:hover { color: var(--color-accent-hover); text-decoration: underline; text-underline-offset: 3px; } }
+  &__meta-sep { opacity: .5; }
+  &__date, &__readtime { white-space: nowrap; }
   &__title {
-    font-family: $font-display;
-    font-size: 1.2rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    line-height: 1.3;
-    margin: 0 0 0.5rem;
-    text-wrap: balance;
-
-    &-link {
-      color: var(--color-ink);
-      text-decoration: none;
-      transition: color 0.12s ease;
-
-      &:hover,
-      &:focus {
-        color: var(--color-accent);
-      }
-    }
+    font-family: $font-display; font-size: 1.22rem; font-weight: 600; letter-spacing: -.01em; line-height: 1.3;
+    margin: 0 0 .55rem; text-wrap: balance;
+    &-link { color: var(--color-ink); text-decoration: none; transition: color .12s ease; &:hover, &:focus { color: var(--color-accent); } }
   }
-
-  &:hover &__title-link {
-    color: var(--color-accent);
-  }
-
+  &:hover &__title-link { color: var(--color-accent); }
   &__description {
-    font-size: 13.5px;
-    line-height: 1.55;
-    color: var(--color-muted-strong);
-    margin: 0;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    font-size: 13.5px; line-height: 1.6; color: var(--color-muted-strong); margin: 0 0 1rem;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
   }
+  &__readmore {
+    margin-top: auto; display: inline-flex; align-items: center; gap: .35rem;
+    font-size: 12.5px; font-weight: 600; color: var(--color-accent);
+    .post__arrow { transition: transform .15s ease; }
+  }
+  &:hover &__arrow { transform: translateX(3px); }
 }
 
-// -----------------------------
-// List variant (vertical stack with hairline dividers)
-// -----------------------------
-.post-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  border-top: 1px solid var(--color-border);
-
-  .post--list {
-    padding: 1.25rem 0;
-    border-bottom: 1px solid var(--color-border);
-
-    &:hover {
-      .post__title-link {
-        color: var(--color-accent);
-      }
-    }
-
-    .post__content {
-      padding: 0;
-    }
-
-    .post__title {
-      font-size: 1.125rem;
-    }
+.post-list { display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--color-border);
+  .post--list { padding: 1.25rem 0; border: none; border-bottom: 1px solid var(--color-border); border-radius: 0; box-shadow: none; background: transparent;
+    &:hover { transform: none; box-shadow: none; }
+    .post__content { padding: 0; } .post__title { font-size: 1.125rem; } .post__readmore { display: none; }
   }
 }
-
-// -----------------------------
-// Editorial grid — no card borders, image is the anchor,
-// hover draws an orange accent across the top of the image.
-// -----------------------------
 .post-list--grid {
-  display: grid;
-  gap: 2.5rem 1.75rem;
-  border-top: none;
-  grid-template-columns: 1fr;
-
-  @include breakpoint-sm {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2.75rem 2rem;
-  }
-
-  @include breakpoint-md {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 3rem 2rem;
-  }
-
-  > .post {
-    border: none;
-    margin: 0;
-  }
+  display: grid; gap: 1.5rem; border-top: none; grid-template-columns: 1fr;
+  @include breakpoint-sm { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  @include breakpoint-md { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.75rem; }
+  > .post { margin: 0; }
 }

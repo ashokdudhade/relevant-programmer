@@ -11,6 +11,12 @@ const rendered = about ? await render(about) : null;
 const Content = rendered?.Content;
 const pageTitle = about?.data.title ?? 'About';
 const description = `${siteMetadata.author.name} — ${siteMetadata.subtitle}. Engineering leader writing about agentic AI, production systems, and software that scales.`;
+const posts = (await getCollection('blog')).filter((p) => !p.data.draft);
+const pillars = [
+  { title: 'Agentic AI in production', text: 'Multi-agent orchestration, MCP, and guardrails that survive real users — not just demos.' },
+  { title: 'Architecture that scales', text: 'Distributed systems, RAG pipelines, and verification layers designed for failure, not just success.' },
+  { title: 'Engineering leadership', text: 'Roadmaps, hiring, and culture that align frontier tech with measurable business outcomes.' },
+];
 ---
 
 <Layout
@@ -22,22 +28,47 @@ const description = `${siteMetadata.author.name} — ${siteMetadata.subtitle}. E
   <main id="main-content" class="content">
     <div class="content__inner">
       <article class="page">
+        <p class="page__eyebrow">About the author</p>
+        <h1 class="page__title page__title--large">Building AI systems that hold up in production.</h1>
+        <p class="page__lede">I&rsquo;m {siteMetadata.author.name}. For 16+ years I&rsquo;ve built and led distributed systems; today I focus on taking frontier AI from prototype to mission-critical product.</p>
+
         <div class="about-card">
           <img class="about-card__photo" src="/profile-pic.jpg" alt={siteMetadata.author.name} width="96" height="96" />
           <div class="about-card__info">
             <p class="about-card__name">{siteMetadata.author.name}</p>
             <p class="about-card__role">{siteMetadata.subtitle}</p>
-            <p class="about-card__bio">Engineering leader writing about agentic AI, production systems, and software that scales.</p>
+            <p class="about-card__bio">Engineering leader writing about agentic AI, production systems, and software that scales. {posts.length} articles published here.</p>
           </div>
           <div class="about-card__links">
             <Links />
-            <a class="about-card__cta" href="/">Read articles →</a>
+            <a class="about-card__cta" href="/">Read the articles →</a>
+            <a class="about-card__cta about-card__cta--ghost" href="https://ashokdudhade.substack.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe free</a>
           </div>
         </div>
-        <h1 class="page__title">{pageTitle}</h1>
+
+        <section class="about-pillars" aria-label="What I write and build">
+          {pillars.map((p) => (
+            <article class="about-pillar">
+              <h2>{p.title}</h2>
+              <p>{p.text}</p>
+            </article>
+          ))}
+        </section>
+
         <div class="page__body">
           {Content && <Content />}
         </div>
+
+        <aside class="about-cta">
+          <div>
+            <p class="about-cta__title">Start with the latest article</p>
+            <p class="about-cta__text">New writing appears here first, then in your inbox or RSS reader — your choice.</p>
+          </div>
+          <div class="about-cta__actions">
+            <a class="about-cta__primary" href="/">Browse articles →</a>
+            <a class="about-cta__ghost" href="/rss.xml">RSS feed</a>
+          </div>
+        </aside>
       </article>
     </div>
   </main>
