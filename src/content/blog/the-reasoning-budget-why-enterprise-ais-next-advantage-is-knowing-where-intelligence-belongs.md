@@ -15,7 +15,7 @@ description: "The first wave of enterprise artificial intelligence was defined b
 
 The first wave of enterprise artificial intelligence was defined by a simple ambition: make machines more capable. Over the past two years, organizations have raced to deploy increasingly autonomous systems. Agentic architectures, where AI systems plan tasks, use tools, evaluate results, and coordinate with other agents, have produced some of the most significant advances in the field.
 
-![The Reasoning Budget: Why Enterprise AI's Next Advantage Is Knowing Where Intelligence Belongs](/images/blog/the-reasoning-budget-why-enterprise-ais-next-advantage-is-knowing-where-intelligence-belongs/cover.png)
+![The Reasoning Budget: Why Enterprise AI's Next Advantage Is Knowing Where Intelligence Belongs](/images/blog/the-reasoning-budget-why-enterprise-ais-next-advantage-is-knowing-where-intelligence-belongs/cover.jpg)
 
 In the right situations, they are genuinely transformative. Software engineering, scientific research, cybersecurity investigations, and complex decision support all benefit from systems capable of sustained reasoning and independent exploration.
 
