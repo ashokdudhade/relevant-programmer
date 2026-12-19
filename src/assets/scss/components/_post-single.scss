@@ -54,6 +54,7 @@
 
 @media print {
   .heading-anchor,
+  .post-single__subscribe,
   .post-single__author-box,
   .site-header,
   .site-footer,
@@ -522,6 +523,53 @@
           }
         }
       }
+    }
+  }
+
+  &__subscribe {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 3rem;
+    padding: 1.4rem 1.5rem;
+    border: 1px solid var(--color-ink);
+    border-radius: $radius-lg;
+    background: var(--color-ink);
+    color: var(--color-bg);
+  }
+
+  &__subscribe-title {
+    font-family: $font-display;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 0 0 0.35rem;
+  }
+
+  &__subscribe-text {
+    font-size: 13.5px;
+    line-height: 1.5;
+    opacity: 0.85;
+    margin: 0;
+    max-width: 42ch;
+  }
+
+  &__subscribe-button {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.75rem 1.2rem;
+    border-radius: $radius-full;
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover,
+    &:focus {
+      background: var(--color-accent-hover);
     }
   }
 
